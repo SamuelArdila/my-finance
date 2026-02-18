@@ -2,11 +2,12 @@ import Link from "next/link";
 import { Button } from "./ui/button";
 import { HomeIcon, LogIn, LogOut, LayoutDashboard, BanknoteArrowUp, BanknoteArrowDown, Goal } from "lucide-react";
 import ModeToggle from "./ModeToggle";
-import { stackServerApp } from "@/stack";
+import { stackServerApp, getTestUser } from "@/stack";
 import { UserButton } from "@stackframe/stack";
 
 async function Navbar() {
-  const user = await stackServerApp.getUser();
+  const mockUser = await getTestUser();
+  const user = mockUser || await stackServerApp.getUser();
   const app = stackServerApp.urls;
 
   return (

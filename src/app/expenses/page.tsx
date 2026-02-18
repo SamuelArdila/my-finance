@@ -1,11 +1,12 @@
 import { SignUp } from '@stackframe/stack';
 import React from 'react'
-import { stackServerApp } from "@/stack";
+import { stackServerApp, getTestUser } from "@/stack";
 import FinancialsTable from '@/components/FinancialsTable';
 import { getFinancials } from '@/actions/financial.actions';
 
 async function page() {
-  const user = await stackServerApp.getUser();
+  const mockUser = await getTestUser();
+  const user = mockUser || await stackServerApp.getUser();
   const expenses = await getFinancials("expenses", true);
   
   return (

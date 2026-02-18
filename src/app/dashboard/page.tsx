@@ -1,6 +1,6 @@
 import { SignUp } from '@stackframe/stack';
 import React from 'react'
-import { stackServerApp } from "@/stack";
+import { stackServerApp, getTestUser } from "@/stack";
 import { HistoricalChart } from '@/components/HistoricalChart';
 import { SavingsPieChart } from '@/components/PieChart';
 import { GoalsRadialChart } from '@/components/RadialChart';
@@ -8,7 +8,8 @@ import { GoalsList } from '@/components/GoalsList';
 import { calculateAndGetUserSavings } from '../../actions/dashboard.actions';
 
 async function page() {
-  const user = await stackServerApp.getUser();
+  const mockUser = await getTestUser();
+  const user = mockUser || await stackServerApp.getUser();
 
   const dashboardData = await calculateAndGetUserSavings()
 
